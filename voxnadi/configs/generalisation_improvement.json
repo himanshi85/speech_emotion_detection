@@ -1,0 +1,131 @@
+{
+  "study_id": "generalisation-improvement-v3",
+  "approved_on": "2026-11-29",
+  "languages": [
+    "hi",
+    "gu",
+    "en"
+  ],
+  "labels": [
+    "neutral",
+    "happy",
+    "sad",
+    "angry"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "sampling_conditions": [
+    "uniform",
+    "uniform-replacement",
+    "class-balanced",
+    "speaker-source-balanced"
+  ],
+  "pooling_encoders": [
+    "hubert",
+    "xls-r"
+  ],
+  "pooling_conditions": [
+    "last",
+    "uniform-layers",
+    "learned-layers"
+  ],
+  "training": {
+    "hidden_size": 128,
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 32,
+    "max_epochs": 50,
+    "patience": 8,
+    "objective": "unweighted_cross_entropy",
+    "selection": "earliest best validation macro F1"
+  },
+  "lower_learning_rates": [
+    0.0003,
+    0.0001
+  ],
+  "maximum_new_training_runs": 43,
+  "heldout_policy": "Training/development only until selection is frozen; no fresh-speaker claim from historical tests.",
+  "layer_cache": {
+    "dtype": "float32",
+    "encoder_frozen": true,
+    "encoder_eval_mode": true,
+    "last_layer": "retain verified original final-layer feature vectors",
+    "normalisation": "per-layer statistics from the training partition only",
+    "cache": "per-layer temporal means, not frame-level hidden states",
+    "backend_atol": 0.0001,
+    "backend_rtol": 0.001
+  },
+  "pretrained_candidates": [
+    {
+      "model": "emotion2vec/emotion2vec_plus_base",
+      "languages": [
+        "en",
+        "hi",
+        "gu"
+      ],
+      "role": "emotion",
+      "status": "separate direct-classifier comparison pending"
+    },
+    {
+      "model": "emotion2vec/emotion2vec_plus_large",
+      "languages": [
+        "en",
+        "hi",
+        "gu"
+      ],
+      "role": "emotion",
+      "status": "assets and local feasibility pending"
+    },
+    {
+      "model": "speechbrain/emotion-recognition-wav2vec2-IEMOCAP",
+      "languages": [
+        "en"
+      ],
+      "role": "emotion",
+      "status": "comparison pending"
+    },
+    {
+      "model": "WhissleAI/speech-tagger_gujlish_wav2vec2_meta",
+      "languages": [
+        "en",
+        "gu"
+      ],
+      "role": "exploratory emotion tags",
+      "status": "annotation and feasibility review required"
+    },
+    {
+      "model": "FunAudioLLM/SenseVoiceSmall",
+      "languages": [
+        "en"
+      ],
+      "role": "secondary rich-ASR/emotion reference",
+      "status": "comparison pending"
+    }
+  ],
+  "asr_candidate": {
+    "model": "ARTPARK-IISc/SraVaani-1.0",
+    "role": "transcription only; not emotion training data or classifier",
+    "languages": [
+      "hi",
+      "gu",
+      "en"
+    ],
+    "publisher_parameters_approx": 430000000,
+    "published_inference_weights_mb": 909,
+    "access": "gated; do not accept access terms automatically",
+    "training": "published NeMo setup requires an NVIDIA GPU; excluded from this Mac emotion-training queue",
+    "next": "after authorised access and source review, compare inference WER/CER and local runtime with the existing Whisper model"
+  },
+  "execution_status": "ready",
+  "revision_evidence": "artifacts/thesis/generalisation-review-20261129/plan_v3.json",
+  "selection_tie_order": [
+    "uniform",
+    "uniform-replacement",
+    "class-balanced",
+    "speaker-source-balanced"
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "release": "voxnadi-updated-models-20261202",
+  "scope": "Exact stable model and approved Hindi/Gujarati preview; no default promotion",
+  "files": [
+    {
+      "bundle_path": "model_bundle/stable_wavlm.pt",
+      "runtime_path": "artifacts/runs/wavlm_seed42_e8e1944393/best.pt",
+      "sha256": "91bf4395f88e9f8e4c7f5398057ae11ddb6c09b91c90d28143cac1bc06f763b1"
+    },
+    {
+      "bundle_path": "model_bundle/hindi_xlsr.pt",
+      "runtime_path": "artifacts/experiments/generalisation-improvement-v3/runs/hi/xls-r_learned-layers_class-balanced_english-layer-weights_lr0.0003_s42_56fe668153/best.pt",
+      "sha256": "d90ccd1bd8968de14a0c88779c5bf5da16d52b730723ddb8011beea38678e851"
+    },
+    {
+      "bundle_path": "model_bundle/gujarati_xlsr.pt",
+      "runtime_path": "artifacts/experiments/generalisation-improvement-v3/runs/gu/xls-r_learned-layers_uniform-replacement_english-layer-weights_lr0.001_s42_dd7ae799a7/best.pt",
+      "sha256": "3c87abecf482904f523ea2853cd414f59439b1ac077039a45113709f16c3113f"
+    },
+    {
+      "bundle_path": "model_bundle/stable_selection.json",
+      "runtime_path": "artifacts/selection.json",
+      "sha256": "54df6e599e9821cbc2f23b4b65ed8ddf1e2c3d3545f7c2dec939816aa33455c3"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed42_3b00dea207/validation_confusion_normalised.png",
+      "runtime_path": "artifacts/runs/mfcc_seed42_3b00dea207/validation_confusion_normalised.png",
+      "sha256": "20f827220b9a2d5faf8b574b8de12bc96df19b3757484c53b7e087412154148b"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed42_3b00dea207/learning_curves.png",
+      "runtime_path": "artifacts/runs/mfcc_seed42_3b00dea207/learning_curves.png",
+      "sha256": "66ffbd67c06a47e9b829a8dfcda4a2234cfdc0c360be878276cd7835adb0cc3e"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed42_3b00dea207/learning_curves.svg",
+      "runtime_path": "artifacts/runs/mfcc_seed42_3b00dea207/learning_curves.svg",
+      "sha256": "f041b9613df361b169c87e8594a25e4a75b63183955fd66e3b8fc3edd3d22742"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed42_3b00dea207/validation_confusion_normalised.svg",
+      "runtime_path": "artifacts/runs/mfcc_seed42_3b00dea207/validation_confusion_normalised.svg",
+      "sha256": "c560d520da9546a31bdb50565308284e7ef6382819d110c7ebad7abf6b3db567"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed42_3b00dea207/validation_confusion.svg",
+      "runtime_path": "artifacts/runs/mfcc_seed42_3b00dea207/validation_confusion.svg",
+      "sha256": "7d1db3544d9a2b20d45cda076022d240f2312cb81e3d113c3ff7212a57aa154c"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed42_3b00dea207/run.json",
+      "runtime_path": "artifacts/runs/mfcc_seed42_3b00dea207/run.json",
+      "sha256": "220f255858d3f96ebd0b331ddd27501e054afa23ba9474294b02547db049582d"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed42_3b00dea207/validation_confusion.png",
+      "runtime_path": "artifacts/runs/mfcc_seed42_3b00dea207/validation_confusion.png",
+      "sha256": "342b78f333287a978026c1d87d18987973b986ef08bfb0cfe1470ee2b166c623"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed43_abb76e75dc/validation_confusion_normalised.png",
+      "runtime_path": "artifacts/runs/mfcc_seed43_abb76e75dc/validation_confusion_normalised.png",
+      "sha256": "d927faf28843195abf9e765361918576630c8fdb7aefb4a0b1b833945eb750e9"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed43_abb76e75dc/learning_curves.png",
+      "runtime_path": "artifacts/runs/mfcc_seed43_abb76e75dc/learning_curves.png",
+      "sha256": "c64d9535934256a8775e17b3820450d7200e3044556a783b59fdcffbe3f354cd"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed43_abb76e75dc/learning_curves.svg",
+      "runtime_path": "artifacts/runs/mfcc_seed43_abb76e75dc/learning_curves.svg",
+      "sha256": "b3447a9d0b2278aab30e41867d48062704d19b4b1e8742a2ce604afacced152a"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed43_abb76e75dc/validation_confusion_normalised.svg",
+      "runtime_path": "artifacts/runs/mfcc_seed43_abb76e75dc/validation_confusion_normalised.svg",
+      "sha256": "07ba282d09487e98db13f17345298eb8e5882b55344f6921a44d7da42984bf61"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed43_abb76e75dc/validation_confusion.svg",
+      "runtime_path": "artifacts/runs/mfcc_seed43_abb76e75dc/validation_confusion.svg",
+      "sha256": "b547c2cfe19df13e9de2f34a3efc97db52399375ce30fd46b45c835785bb36c6"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed43_abb76e75dc/run.json",
+      "runtime_path": "artifacts/runs/mfcc_seed43_abb76e75dc/run.json",
+      "sha256": "572f3118702052d89ab00dddba357b6b3eca91b2af4f10ad16c8fd276558ff25"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed43_abb76e75dc/validation_confusion.png",
+      "runtime_path": "artifacts/runs/mfcc_seed43_abb76e75dc/validation_confusion.png",
+      "sha256": "028ecd52eb78606e6e2c6c9c6a8e31a29efd89d070be2284d3943548e4aa124c"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed44_595f584b6d/validation_confusion_normalised.png",
+      "runtime_path": "artifacts/runs/mfcc_seed44_595f584b6d/validation_confusion_normalised.png",
+      "sha256": "e9db5cc23dc0309667c217687be85214331e807cdf6294d4f151015ff02309d4"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed44_595f584b6d/learning_curves.png",
+      "runtime_path": "artifacts/runs/mfcc_seed44_595f584b6d/learning_curves.png",
+      "sha256": "0c455e345140ed8747b66bb3f16a913ac9c78441ec173a59dc04a9056dfb8e42"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed44_595f584b6d/learning_curves.svg",
+      "runtime_path": "artifacts/runs/mfcc_seed44_595f584b6d/learning_curves.svg",
+      "sha256": "3a4ce0e4fc74dcc5410c1d62ee1e9dac47e17e84c3877213065bc0aa07b1b422"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed44_595f584b6d/validation_confusion_normalised.svg",
+      "runtime_path": "artifacts/runs/mfcc_seed44_595f584b6d/validation_confusion_normalised.svg",
+      "sha256": "3563a35c70a1deea10f58871f75b0415ef27afc332ac330682294c08f27b96e1"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed44_595f584b6d/validation_confusion.svg",
+      "runtime_path": "artifacts/runs/mfcc_seed44_595f584b6d/validation_confusion.svg",
+      "sha256": "02d1f600e8ff66affa1daeda9a37bf50a6d4619f885021ffc9d5c7ea477edf3e"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed44_595f584b6d/run.json",
+      "runtime_path": "artifacts/runs/mfcc_seed44_595f584b6d/run.json",
+      "sha256": "aeedecac8f6098f8997721f3d8add83d882f7cb46c0aa3fcb404c4b88c7b3a0c"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/mfcc_seed44_595f584b6d/validation_confusion.png",
+      "runtime_path": "artifacts/runs/mfcc_seed44_595f584b6d/validation_confusion.png",
+      "sha256": "4af1a5d35fccc0e2614f70dc4910ecaebb3f8e50f49c3ba83aec9abeb31ccd5e"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed42_e8e1944393/validation_confusion_normalised.png",
+      "runtime_path": "artifacts/runs/wavlm_seed42_e8e1944393/validation_confusion_normalised.png",
+      "sha256": "ee0d51c8e299e56c6f443dd19ca3eab0ea1d2fa0308e5e78a2b564769036ddc4"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed42_e8e1944393/learning_curves.png",
+      "runtime_path": "artifacts/runs/wavlm_seed42_e8e1944393/learning_curves.png",
+      "sha256": "6fa85bb5e6b7b8943ec667329c8b108ff0b725eb2d3747b2e57b994ff1082420"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed42_e8e1944393/learning_curves.svg",
+      "runtime_path": "artifacts/runs/wavlm_seed42_e8e1944393/learning_curves.svg",
+      "sha256": "13a68927aa561e86bc3ff6921830e673ca3fc707ccc56788ba758bc019393dc8"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed42_e8e1944393/validation_confusion_normalised.svg",
+      "runtime_path": "artifacts/runs/wavlm_seed42_e8e1944393/validation_confusion_normalised.svg",
+      "sha256": "963286b2e4f64d530a068289b661e474dea3b0d504f2a206f634537f6a02ed40"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed42_e8e1944393/validation_confusion.svg",
+      "runtime_path": "artifacts/runs/wavlm_seed42_e8e1944393/validation_confusion.svg",
+      "sha256": "488ab2aa19fe3deebb2b997f12454039d4f11691fee182a7af97b8f5d44fecb2"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed42_e8e1944393/run.json",
+      "runtime_path": "artifacts/runs/wavlm_seed42_e8e1944393/run.json",
+      "sha256": "51618cbbaeca486b893bec2da8b5e80ffae2f695d29329242e8b097856466ab9"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed42_e8e1944393/validation_confusion.png",
+      "runtime_path": "artifacts/runs/wavlm_seed42_e8e1944393/validation_confusion.png",
+      "sha256": "497ba94538fde6b297af1cf1498ba07be31b755c296e8ba7e5160491201d4292"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed43_72c14cae0f/validation_confusion_normalised.png",
+      "runtime_path": "artifacts/runs/wavlm_seed43_72c14cae0f/validation_confusion_normalised.png",
+      "sha256": "ecc3b746f3e875288e450d6279d7e2a26d7d36e476fcbc7508cc517064b9058b"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed43_72c14cae0f/learning_curves.png",
+      "runtime_path": "artifacts/runs/wavlm_seed43_72c14cae0f/learning_curves.png",
+      "sha256": "f6c050d740eab0e899b9c51a89f9fbfe3cad0631193fd1460f5dfecf13d6ac6f"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed43_72c14cae0f/learning_curves.svg",
+      "runtime_path": "artifacts/runs/wavlm_seed43_72c14cae0f/learning_curves.svg",
+      "sha256": "ba7bf1855d48db042546ac338cb012d0d32e4a4200b22f4839ee8ad0d2f6ef7c"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed43_72c14cae0f/validation_confusion_normalised.svg",
+      "runtime_path": "artifacts/runs/wavlm_seed43_72c14cae0f/validation_confusion_normalised.svg",
+      "sha256": "dd75949cb11ac035e37be2a6c6d4e129ed0eacd8821c34e42ea78c60eb77333b"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed43_72c14cae0f/validation_confusion.svg",
+      "runtime_path": "artifacts/runs/wavlm_seed43_72c14cae0f/validation_confusion.svg",
+      "sha256": "ebff34f346b2912feb311ce44d4411162a70e92d22fa288d7f58e60bf8af8b68"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed43_72c14cae0f/run.json",
+      "runtime_path": "artifacts/runs/wavlm_seed43_72c14cae0f/run.json",
+      "sha256": "0b128c1df2f61579d897747fe85a11e2a8da09e768f04b99b124e265fef84b2e"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed43_72c14cae0f/validation_confusion.png",
+      "runtime_path": "artifacts/runs/wavlm_seed43_72c14cae0f/validation_confusion.png",
+      "sha256": "dc3fd0d205c779466e712962babaf921e4c7cb04e19b50ad38dc4ff73cd8623c"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed44_1448636488/validation_confusion_normalised.png",
+      "runtime_path": "artifacts/runs/wavlm_seed44_1448636488/validation_confusion_normalised.png",
+      "sha256": "07eba1b996ffbdf24e2a5f246c3e53492af56cc05c041d451fc72568d39092b2"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed44_1448636488/learning_curves.png",
+      "runtime_path": "artifacts/runs/wavlm_seed44_1448636488/learning_curves.png",
+      "sha256": "8443d4e07a41953ad1a6b9154d544a41957b715ea708ebcf668649b4cd80a1c7"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed44_1448636488/learning_curves.svg",
+      "runtime_path": "artifacts/runs/wavlm_seed44_1448636488/learning_curves.svg",
+      "sha256": "8101114f9c63fce776335935960d13871dfc34fd7e917f4d4b601968b023e422"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed44_1448636488/validation_confusion_normalised.svg",
+      "runtime_path": "artifacts/runs/wavlm_seed44_1448636488/validation_confusion_normalised.svg",
+      "sha256": "c9487bc3d1194a32656a93d954be5f1231b52303c2adf7f6af0f4a1e5ee3d66c"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed44_1448636488/validation_confusion.svg",
+      "runtime_path": "artifacts/runs/wavlm_seed44_1448636488/validation_confusion.svg",
+      "sha256": "e862bfe6f27b5dcccaad3ffce530aee085d08c8f269009a57d6bd00f5d714fa9"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed44_1448636488/run.json",
+      "runtime_path": "artifacts/runs/wavlm_seed44_1448636488/run.json",
+      "sha256": "4bc6e8ae5bd4216159137d6b5613fbcd49bd4b6fa254e9b259696a87aed69c65"
+    },
+    {
+      "bundle_path": "model_bundle/research_metadata/wavlm_seed44_1448636488/validation_confusion.png",
+      "runtime_path": "artifacts/runs/wavlm_seed44_1448636488/validation_confusion.png",
+      "sha256": "562c910da7ecd96c307471588916e59bad2c9e66256751e045515830411a5c03"
+    }
+  ]
+}

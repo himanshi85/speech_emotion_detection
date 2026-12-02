@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "labels": ["neutral", "happy", "sad", "angry"],
+  "split": {"seed": 42, "algorithm": "python_random_shuffle_sorted_actor_ids", "train_actors": 64, "validation_actors": 13, "test_actors": 14},
+  "features": {"sample_rate": 16000, "n_mfcc": 40, "n_fft": 400, "hop_length": 160, "n_mels": 64, "wavlm_model": "microsoft/wavlm-base-plus", "wavlm_pooling": "last_hidden_state_temporal_mean"},
+  "training": {"seeds": [42, 43, 44], "hidden_size": 128, "dropout": 0.3, "learning_rate": 0.001, "weight_decay": 0.0001, "batch_size": 32, "max_epochs": 50, "patience": 8, "selection_metric": "validation_macro_f1", "class_weighting": "n_train/(n_classes*train_class_count)"},
+  "inference": {"minimum_speech_seconds": 1.5, "window_seconds": 3.0, "hop_seconds": 1.5, "score_threshold": 0.45, "smoothing_alpha": 0.6, "pause_min_seconds": 0.2, "turn_merge_seconds": 0.3},
+  "pilot": {"languages": ["en", "hi", "gu"], "minutes_per_language": 20, "voices_per_language": 4, "independent_raters": 2, "training_use": false}
+}

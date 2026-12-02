@@ -1,0 +1,18 @@
+{
+  "experiment": "full-ser-32k-v1",
+  "languages": ["en", "hi", "gu"],
+  "models": ["mfcc", "cnn-mfcc", "cnn-bilstm-attention", "hubert", "xls-r", "wavlm", "beats", "emotion2vec"],
+  "seeds": [42, 43, 44],
+  "training": {
+    "hidden_size": 128, "dropout": 0.3, "learning_rate": 0.001,
+    "weight_decay": 0.0001, "batch_size": 32, "max_epochs": 50, "patience": 8,
+    "class_weighting": "n_train/(n_classes*train_class_count)"
+  },
+  "sequence_gradient_microbatch_size": 8,
+  "selection": "Highest mean validation macro F1 across three seeds in each language; fixed model order breaks ties; seed-42 best epoch is the retained candidate",
+  "data": "All accepted training recordings in the verified 32,442-record collection, with the existing validation and reserved evaluation assignments retained",
+  "reference_models": "Import only completed MFCC and WavLM runs whose training inputs exactly match the full collection development partition",
+  "feature_cache": "Reuse verified caches; stream temporal features from disk; evict only reproducible new temporal caches after both temporal models and their validation replays pass",
+  "report_scope": "One current study on the full collection. Do not include earlier benchmark numbers or old-versus-new data comparisons in the thesis.",
+  "evaluation": "Seal all eight model families before final source-wise evaluation. Rasa source holdouts share source voices with training and are reported as diagnostics. Fresh-speaker and independently annotated conversation confirmation remain open."
+}

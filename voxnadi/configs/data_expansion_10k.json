@@ -1,0 +1,19 @@
+{
+  "experiment": "language-10k-v1",
+  "minimum_unique_records": {"en": 10001, "hi": 10001, "gu": 10001},
+  "size_requirement": "More than 10,000 accepted recordings per language. Keep all eligible recordings without trimming to a round total.",
+  "count_scope": "Unique accepted audio recordings across training, validation and explicitly reserved evaluation cohorts",
+  "labels": ["neutral", "happy", "sad", "angry"],
+  "rasa_labels": {"WIKI": "neutral", "INDIC": "neutral", "HAPPY": "happy", "SAD": "sad", "ANGER": "angry"},
+  "rasa_label_reference": "https://huggingface.co/datasets/ai4bharat/Rasa/blob/632f55c7ac590219d41cd7adffce5b440e4604f5/README.md",
+  "rasa_label_basis": "Publisher specifies neutral readings from Wikipedia and IndicTTS and expressive recording categories",
+  "rasa_upstream_revision": "632f55c7ac590219d41cd7adffce5b440e4604f5",
+  "rasa_distribution": "sulabhkatiyar/indic-tts-multilingual-prepared",
+  "rasa_distribution_revision": "49411a11f55a9c64888c4c0bcae4a804f62b34ac",
+  "rasa_index_sha256": "caa81494bc09d884a42a9bff6cdf68d6c6d3866f4b4423866c50d788c7092d74",
+  "emov_labels": {"Neutral": "neutral", "Angry": "angry"},
+  "normalised_audio": {"sample_rate": 16000, "channels": 1, "format": "FLAC", "subtype": "PCM_16"},
+  "source_audio_recovery": "Preserve source URLs, versioned metadata, source checksums and original recording names beside normalised audio",
+  "upstream_rasa_test_role": "source_holdout",
+  "fresh_speaker_test_policy": "Unchanged independent speaker and reference annotation requirements"
+}

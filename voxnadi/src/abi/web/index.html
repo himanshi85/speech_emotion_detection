@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>VoxNadi · Conversation analysis</title>
+  <link rel="icon" type="image/svg+xml" href="/static/voxnadi.svg">
+  <link rel="stylesheet" href="/static/style.css?v=voxnadi-2">
+</head>
+<body>
+  <header class="product-header">
+    <a class="brand" href="#analyse" aria-label="VoxNadi home">
+      <img src="/static/voxnadi.svg" width="40" height="40" alt="">
+      <span><b>VoxNadi</b><small>Conversation analysis</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#analyse" data-route="analyse">Analyse audio</a>
+      <a href="#evaluation" data-route="evaluation">Evaluation</a>
+    </nav>
+    <details class="research-menu">
+      <summary>Research</summary>
+      <nav aria-label="Research workspace">
+        <a href="#overview" data-route="overview">Project progress</a>
+        <a href="#experiments" data-route="experiments">Experiments</a>
+        <a href="#pilot" data-route="pilot">Conversation pilot</a>
+        <a href="#evidence" data-route="evidence">Thesis evidence</a>
+      </nav>
+    </details>
+  </header>
+  <main id="app" aria-live="polite">
+    <div class="loading">Opening VoxNadi…</div>
+  </main>
+  <footer><strong>VoxNadi</strong><span>English · Hindi · Gujarati</span></footer>
+  <div id="toast" role="status"></div>
+  <script type="module" src="/static/app.js?v=voxnadi-3"></script>
+</body>
+</html>

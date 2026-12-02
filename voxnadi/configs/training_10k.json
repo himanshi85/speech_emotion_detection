@@ -1,0 +1,21 @@
+{
+  "experiment": "language-10k-v1",
+  "languages": ["en", "hi", "gu"],
+  "models": ["mfcc", "wavlm"],
+  "conditions": ["prior-expanded", "above-10k"],
+  "seeds": [42, 43, 44],
+  "selection": "Mean validation macro F1 across three seeds; fixed condition and model order breaks ties; seed 42 best epoch is the integration candidate",
+  "validation": "Retain the archived speaker-disjoint validation recordings for matched development comparisons",
+  "training": {
+    "hidden_size": 128,
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 32,
+    "max_epochs": 50,
+    "patience": 8,
+    "class_weighting": "n_train/(n_classes*train_class_count)"
+  },
+  "evaluation": "After validation selection is sealed, score historical test and external corpora and Rasa source holdouts separately. These are exploratory comparisons; the fresh-speaker confirmatory gate remains open.",
+  "application_release": "Keep candidates in the separate experiment until conversation verification and release review"
+}

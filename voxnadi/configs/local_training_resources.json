@@ -1,0 +1,16 @@
+{
+  "max_concurrent_heavy_jobs": 1,
+  "feature_microbatch_size": 2,
+  "long_audio_microbatch_size": 1,
+  "long_audio_seconds": 18,
+  "mps_recommended_memory_fraction": 0.20,
+  "minimum_start_disk_gib": 6.0,
+  "minimum_running_disk_gib": 5.0,
+  "maximum_start_swap_gib": 2.5,
+  "maximum_running_swap_gib": 3.0,
+  "maximum_swap_growth_gib": 0.5,
+  "minimum_memory_free_percentage": 20,
+  "sample_interval_seconds": 10,
+  "consecutive_warning_samples_before_stop": 2,
+  "release_unused_mps_cache_after_each_microbatch": true
+}

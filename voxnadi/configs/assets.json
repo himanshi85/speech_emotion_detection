@@ -1,0 +1,7 @@
+{
+  "cremad": {"commit":"1658cd342dff90010aa843eaeebd53610a08b1dc"},
+  "wavlm": {"model_id":"microsoft/wavlm-base-plus","revision":"4c66d4806a428f2e922ccfa1a962776e232d487b"},
+  "asr": {"model_id":"Systran/faster-whisper-small","revision":"536b0662742c02347bc0e980a01041f333bce120"},
+  "native": {"version":"v0.3.0","asset":"nemo-speech-0.3.0-macos-aarch64-metal.tar.gz","sha256":"2b972ed8b5dba07492212acf8cb75cbf34ecb141198ffa1997febe84b7c4d9ed"},
+  "diarization": {"model_id":"nvidia/Nemotron-3-Diarization","revision":"f667ed73aee57d40cc39428eb768b4fd87a0a29e","filename":"Nemotron-3-Diarization.q8_0.gguf","size":107012128,"sha256":"08456d9e22cd9a323c0364d98375f3746d6e68507ebb705cd46438c534c7a3a1","license":"NVIDIA Open Model License (OpenMDW 1.1)"}
+}

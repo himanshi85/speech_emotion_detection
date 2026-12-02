@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-11-02T09:33:40.066266+00:00",
+  "manifest_id": "b9e0e044eed6069f503c5024b38fdc5d5b12cd26751c9516d65373abb2031156",
+  "split_id": "d6e1b1908d5d900f286334c69f3ed705679a698f71865fc02766ff45036ed797",
+  "architectures": [
+    {
+      "kind": "mfcc",
+      "mean_validation_macro_f1": 0.700964913800976,
+      "std_validation_macro_f1": 0.008995142807200951,
+      "run_ids": [
+        "mfcc_seed42_3b00dea207",
+        "mfcc_seed43_abb76e75dc",
+        "mfcc_seed44_595f584b6d"
+      ]
+    },
+    {
+      "kind": "wavlm",
+      "mean_validation_macro_f1": 0.8585697145743135,
+      "std_validation_macro_f1": 0.007174825975432237,
+      "run_ids": [
+        "wavlm_seed42_e8e1944393",
+        "wavlm_seed43_72c14cae0f",
+        "wavlm_seed44_1448636488"
+      ]
+    }
+  ],
+  "selected_kind": "wavlm",
+  "deployment_run_id": "wavlm_seed42_e8e1944393",
+  "checkpoint_sha256": "91bf4395f88e9f8e4c7f5398057ae11ddb6c09b91c90d28143cac1bc06f763b1",
+  "inference": {
+    "minimum_speech_seconds": 1.5,
+    "window_seconds": 3.0,
+    "hop_seconds": 1.5,
+    "score_threshold": 0.45,
+    "smoothing_alpha": 0.6,
+    "pause_min_seconds": 0.2,
+    "turn_merge_seconds": 0.3
+  },
+  "selection_basis": "mean validation macro F1 across three seeds; seed 42 deployment; held-out tests not consulted",
+  "selection_id": "6bbd3eb144de895eaa93ae366c631acd896f6d91552bda7b458d605db4b62a00"
+}
