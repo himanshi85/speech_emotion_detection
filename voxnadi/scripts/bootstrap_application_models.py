@@ -49,13 +49,17 @@ def restore(root, *, check_only=False):
 def fetch_assets(root):
     from huggingface_hub import snapshot_download
     from abi import model_assets
-    registry = json.loads((root / 'configs/language_preview.json').read_text())
-    pin = registry['encoder']
-    target = confined(root, pin['directory'])
-    snapshot_download(pin['repo'], revision=pin['revision'], local_dir=target,
-                      allow_patterns=['config.json', 'preprocessor_config.json', 'pytorch_model.bin'])
-    if digest(target / 'pytorch_model.bin') != pin['weights_sha256']:
-        raise ValueError('Downloaded XLS-R encoder checksum differs from the release')
+    registry = json.loads((root / 'configs/language_models.json').read_text())
+    for kind, files in {
+        'xls-r': ['config.json', 'preprocessor_config.json', 'pytorch_model.bin'],
+        'emotion2vec': ['model.pt', 'config.yaml', 'configuration.json', 'tokens.txt'],
+    }.items():
+        pin = registry['encoders'][kind]
+        target = confined(root, pin['directory'])
+        print(f'Preparing {kind}...', flush=True)
+        snapshot_download(pin['repo'], revision=pin['revision'], local_dir=target, allow_patterns=files)
+        if digest(target / pin.get('weights_file', 'pytorch_model.bin')) != pin['weights_sha256']:
+            raise ValueError(f'Downloaded {kind} encoder checksum differs from the release')
     # The native diarization installer explicitly requires macOS arm64.
     for name in ['wavlm', 'asr', 'native', 'diarization']:
         print(f'Preparing {name}...', flush=True)
@@ -63,10 +67,13 @@ def fetch_assets(root):
 
 
 def readiness(root):
-    registry = json.loads((root / 'configs/language_preview.json').read_text())
-    encoder = confined(root, registry['encoder']['directory'])
-    weights = encoder / 'pytorch_model.bin'
-    result = {'preview_encoder': weights.is_file() and digest(weights) == registry['encoder']['weights_sha256']}
+    registry = json.loads((root / 'configs/language_models.json').read_text())
+    result = {}
+    for kind, pin in registry['encoders'].items():
+        encoder = confined(root, pin['directory'])
+        weights = encoder / pin.get('weights_file', 'pytorch_model.bin')
+        configs = ['config.yaml', 'configuration.json', 'tokens.txt'] if kind == 'emotion2vec' else ['config.json', 'preprocessor_config.json']
+        result[kind] = weights.is_file() and digest(weights) == pin['weights_sha256'] and all((encoder / name).is_file() for name in configs)
     for name in ['wavlm', 'asr', 'native', 'diarization']:
         path = root / f'data/models/{name}_manifest.json'
         if not path.is_file():

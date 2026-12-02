@@ -4,6 +4,13 @@
 
 Launch `.venv311/bin/python -m abi serve`, then open http://127.0.0.1:8000. Conversation analysis accepts English, Hindi and Gujarati. Upload audio or explicitly start microphone capture in the browser. Microphone permission is requested only when that control is used.
 
+New sessions default to the latest language model automatically: English emotion2vec+
+and improved Hindi/Gujarati XLS-R. The original WavLM remains selectable. Latest-profile
+microphone expression is calculated after capture; level and speech updates are live.
+Saved sessions retain their recorded profile. Restart the server after a source update
+and create a new session to use the new default. See [installation and workflow](Application_Readme.md)
+for dependency installation, model restoration and troubleshooting.
+
 Audio is downmixed to mono and analysed at 16 kHz. Every interval uses integer half-open sample boundaries, so one second is 16,000 samples. Uploads are limited to 250 MB and recordings to 30 minutes. Saved results replace provisional capture updates after final reconciliation. The analysis worker processes one recording at a time.
 
 Live capture retains the complete saved audio. Binary frames contain a 16-byte little-endian header: sequence u32, source sample offset u64 and PCM16 byte length u32, followed by signed mono PCM16. Source audio is resampled continuously with soxr. Identical recent duplicates are acknowledged without re-appending audio. Conflicting duplicates, overlapping offsets and oversized frames are rejected. Missing source offsets are explicitly recorded as gaps, not counted as silence. The browser stops if its bounded queue cannot keep up. Interrupted recordings retain their saved prefix and carry a warning.

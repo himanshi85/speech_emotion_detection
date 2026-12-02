@@ -1,0 +1,17 @@
+# Supplement to requirements-lock.txt for the selected English emotion2vec encoder.
+# Versions match the runtime used for the preserved feature extraction.
+funasr==1.3.0
+jamo==0.4.1
+kaldiio==2.18.1
+torch-complex==0.4.4
+sentencepiece==0.2.3
+jieba==0.42.1
+pytorch-wpe==0.0.1
+editdistance==0.8.1
+oss2==2.19.1
+umap-learn==0.6.0
+jaconv==0.5.0
+hydra-core==1.3.2
+omegaconf==2.3.0
+tensorboardX==2.6.5
+modelscope==1.40.3

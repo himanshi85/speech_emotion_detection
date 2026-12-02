@@ -19,6 +19,7 @@ dependencies = [
 test = ["pytest>=8,<10", "httpx>=0.27,<1"]
 asr = ["faster-whisper>=1.1,<2"]
 sravaani = ["sentencepiece==0.2.1"]
+language-models = ["funasr==1.3.0", "omegaconf==2.3.0"]
 
 [project.scripts]
 abi = "abi.cli:main"

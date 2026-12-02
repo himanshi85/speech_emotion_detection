@@ -8,6 +8,9 @@ def isolated(tmp_path,monkeypatch):
     original=Path(__file__).resolve().parents[1]
     (tmp_path/'configs').mkdir()
     (tmp_path/'configs/research.json').write_text((original/'configs/research.json').read_text())
+    for name in ('language_models.json', 'language_preview.json'):
+        if (original/'configs'/name).exists():
+            (tmp_path/'configs'/name).write_text((original/'configs'/name).read_text())
     monkeypatch.setenv('ABI_ROOT',str(tmp_path))
     return tmp_path
 

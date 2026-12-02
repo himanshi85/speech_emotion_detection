@@ -36,16 +36,17 @@ def main():
             if folder in {'tests', 'scripts'} and path.suffix != '.py':
                 continue
             copy(path, APP / path.relative_to(ROOT))
-    for filename in ['pyproject.toml', 'requirements-lock.txt', '.gitignore']:
+    for filename in ['pyproject.toml', 'requirements-lock.txt', 'requirements-language-models.txt', '.gitignore']:
         copy(ROOT / filename, APP / filename)
-    for filename in ['Architecture.md', 'Research_Protocol.md', 'Runbook.md', 'Annotation_Schema.md',
+    for filename in ['Architecture.md', 'Research_Protocol.md', 'Runbook.md', 'Application_Readme.md', 'Annotation_Schema.md',
                      'Pilot_Annotation_Guide.md', 'Full_Collection_SER_Study.md', 'Expanded_SER_Study.md']:
         copy(ROOT / 'docs' / filename, APP / 'docs' / filename)
     # Release models are explicit. Do not sweep artifacts/, data/ or session folders.
     stable = json.loads((ROOT / 'artifacts/selection.json').read_text())
-    registry = json.loads((ROOT / 'configs/language_preview.json').read_text())
+    registry = json.loads((ROOT / 'configs/language_models.json').read_text())
     selected = [
         ('stable_wavlm.pt', 'artifacts/runs/' + stable['deployment_run_id'] + '/best.pt', stable['checkpoint_sha256']),
+        ('english_emotion2vec.pt', registry['languages']['en']['checkpoint'], registry['languages']['en']['checkpoint_sha256']),
         ('hindi_xlsr.pt', registry['languages']['hi']['checkpoint'], registry['languages']['hi']['checkpoint_sha256']),
         ('gujarati_xlsr.pt', registry['languages']['gu']['checkpoint'], registry['languages']['gu']['checkpoint_sha256']),
         ('stable_selection.json', 'artifacts/selection.json', sha(ROOT / 'artifacts/selection.json')),
@@ -67,7 +68,7 @@ def main():
                 copy(path, APP / dest)
                 bundle.append({'bundle_path': dest, 'runtime_path': str(path.relative_to(ROOT)), 'sha256': sha(path)})
     text(APP / 'model_bundle/manifest.json', json.dumps({'release': 'voxnadi-updated-models-20261202',
-        'scope': 'Exact stable model and approved Hindi/Gujarati preview; no default promotion', 'files': bundle}, indent=2))
+        'scope': 'Latest automatic English emotion2vec and improved Hindi/Gujarati XLS-R routes; original stable model preserved', 'files': bundle}, indent=2))
     for source, name in [
         ('artifacts/experiments/full-ser-32k-v1/validation/model_comparison.csv', 'seven_family_validation.csv'),
         ('artifacts/experiments/generalisation-improvement-v3/ensemble_summary.csv', 'adaptation_and_ensemble_validation.csv'),
@@ -89,104 +90,13 @@ def main():
 
 The updated VoxNadi application is in [voxnadi/](voxnadi/README.md).
 
-This branch adds a complete local frontend/backend and the exact Hindi/Gujarati
-preview model heads used in the verified demonstrations. Existing repository
+This branch adds a complete local frontend/backend and the latest automatic
+language models: emotion2vec+ for English and improved XLS-R for Hindi/Gujarati. Existing repository
 files are retained. Follow the application README for installation and model setup.
 ''')
-    text(APP / 'README.md', '''# VoxNadi
-
-A local speech-analysis application for English, Hindi and Gujarati. Select a
-language, upload or record audio, run analysis, play the recording alongside its
-timeline, and export a session report, JSON, CSV and figures.
-
-## Included model profiles
-
-| Profile | Emotion model | Status |
-|---|---|---|
-| Current model (default) | Frozen WavLM with the original trained English head | Preserved default |
-| Language-specific preview, Hindi | Frozen XLS-R with the improved Hindi head and learned layer pooling | Explicit opt-in |
-| Language-specific preview, Gujarati | Frozen XLS-R with the improved Gujarati head and learned layer pooling | Explicit opt-in |
-
-The small trained heads and exact checksums are included in `model_bundle/`.
-Large upstream encoders are restored from pinned official model revisions.
-No dataset download or retraining is needed to analyse your own audio.
-
-## Install and run
-
-The reference setup is **macOS on Apple silicon, Python 3.11 and FFmpeg**.
-The current automatic native speaker-diarization installer requires macOS arm64.
-Install FFmpeg with your package manager before analysis.
-
-From the repository root:
-
-```sh
-cd voxnadi
-python3.11 -m venv .venv311
-.venv311/bin/python -m pip install -r requirements-lock.txt
-.venv311/bin/python -m pip install --no-deps -e .
-.venv311/bin/python scripts/bootstrap_application_models.py
-.venv311/bin/python scripts/bootstrap_application_models.py --download-assets
-.venv311/bin/python scripts/bootstrap_application_models.py --check-only
-.venv311/bin/python -m abi init
-.venv311/bin/python -m abi serve
-```
-
-Open **http://127.0.0.1:8000/#analyse**. The first model setup needs internet access
-and several gigabytes of disk space. Subsequent analysis uses the local assets.
-The restore command verifies checksums and refuses to overwrite different model files.
-
-1. Select English, Hindi or Gujarati.
-2. For the improved Hindi/Gujarati model, select **Language-specific preview**.
-3. Upload a recording or start microphone capture and allow microphone access.
-4. Stop a microphone recording and start final analysis.
-5. Play the audio, inspect expression and speaker timelines, then open or export the report.
-
-Microphone preview emotion waits for final analysis in the new profile. The
-preserved default provides provisional capture output. Final speaker activity and
-transcription are reconciled after capture. Neutral, Unknown and Insufficient
-evidence remain separate. Short single-voice inputs may also show a whole-clip estimate.
-
-## Measured results
-
-The new heads achieved the following **validation means over seeds 42, 43 and 44**:
-
-| Language | Accuracy | Macro F1 | Validation recordings |
-|---|---:|---:|---:|
-| Hindi | 77.17% | 76.96% | 400 |
-| Gujarati | 85.53% | 66.76% | 76 |
-
-These are clip-validation results, not independent live-system accuracy. Hindi
-validation contains two source speaker IDs. Gujarati validation has 64 Neutral
-recordings and four per minority emotion. The application preview uses the pinned
-seed-42 head rather than averaging the three reported scores.
-
-The evaluated 50:50 ensemble did not beat the best individual model on Macro F1
-and is not used by the preview. Full comparison CSVs and the single model/language
-chart are in [results/](results/). Original six-run curve metadata is restored for
-the legacy Experiments view. Source-audio playback for research clips requires the
-separately acquired dataset; that audio is not distributed here.
-
-VAD, Nemotron diarization and Faster Whisper transcription are pretrained stages.
-SraVaani is a separate research comparison and is not the application's ASR backend.
-Transcription errors and uncertainty remain visible; emotion confidence is uncalibrated.
-
-## Verify
-
-```sh
-.venv311/bin/python -m pytest
-node --check src/abi/web/app.js
-.venv311/bin/python scripts/bootstrap_application_models.py --check-only
-```
-
-The app binds to localhost. Your uploaded recordings, microphone captures and
-session exports stay in this checkout and are ignored by Git. Raw datasets,
-access tokens, private conversations, native binaries, dependency environments
-and large pretrained weights are excluded from this source release.
-
-See [architecture](docs/Architecture.md), [runbook](docs/Runbook.md) and
-[model and data notices](MODEL_NOTICES.md). The existing default selection and
-research assignments are preserved; independent conversation qualification remains open.
-''')
+    readme = (ROOT / 'docs/Application_Readme.md').read_text()
+    readme = readme.replace('[results/](../results/)', '[results/](results/)').replace('[architecture](Architecture.md)', '[architecture](docs/Architecture.md)').replace('[runbook](Runbook.md)', '[runbook](docs/Runbook.md)').replace('[model and data notices](../MODEL_NOTICES.md)', '[model and data notices](MODEL_NOTICES.md)')
+    text(APP / 'README.md', readme)
     text(APP / 'MODEL_NOTICES.md', '''# Model and data notices
 
 The included `.pt` files are VoxNadi's trained task heads, with their saved
@@ -197,6 +107,7 @@ licence to source corpora or upstream model assets.
 Large pretrained assets are downloaded from their pinned official sources;
 their publisher terms continue to apply:
 
+- emotion2vec+: https://huggingface.co/emotion2vec/emotion2vec_plus_base
 - WavLM: https://huggingface.co/microsoft/wavlm-base-plus
 - XLS-R: https://huggingface.co/facebook/wav2vec2-xls-r-300m
 - Faster Whisper: https://huggingface.co/Systran/faster-whisper-small
@@ -216,7 +127,7 @@ described as unseen-speaker tests. See the result CSVs and study documentation.
         f.write('\n.env\n.env.*\n!.env.example\n*.pem\n*.key\n.mplconfig/\n')
     text(APP / '.gitattributes', '*.svg whitespace=-blank-at-eol')
     allowed_dirs = {'src', 'configs', 'tests', 'scripts', 'docs', 'model_bundle', 'results'}
-    allowed_files = {'README.md', 'MODEL_NOTICES.md', 'pyproject.toml', 'requirements-lock.txt', '.gitignore', '.gitattributes'}
+    allowed_files = {'README.md', 'MODEL_NOTICES.md', 'pyproject.toml', 'requirements-lock.txt', 'requirements-language-models.txt', '.gitignore', '.gitattributes'}
     def publishable(path):
         if not path.is_file():
             return False

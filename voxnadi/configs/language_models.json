@@ -1,0 +1,191 @@
+{
+  "profile": "language-updated-v1",
+  "created_at": "2026-12-02",
+  "labels": [
+    "neutral",
+    "happy",
+    "sad",
+    "angry"
+  ],
+  "selection_basis": "Preserved English validation-selected emotion2vec head and latest Hindi/Gujarati validation-selected adaptation heads; no retraining or threshold changes.",
+  "encoders": {
+    "emotion2vec": {
+      "repo": "emotion2vec/emotion2vec_plus_base",
+      "revision": "b318240bfe67db81a8c572ecb37ce9c3759b81c9",
+      "directory": "artifacts/experiments/expanded-ser-v1/models/emotion2vec",
+      "weights_file": "model.pt",
+      "weights_sha256": "60710b5aae1dbe69bdac8920028fb05882d4314fd09031922b4b61ee9e7aadbd",
+      "runtime_packages": "artifacts/experiments/expanded-ser-v1/extras"
+    },
+    "xls-r": {
+      "repo": "facebook/wav2vec2-xls-r-300m",
+      "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+      "directory": "artifacts/experiments/expanded-ser-v1/models/xls-r",
+      "weights_sha256": "d5e490574712ad0a6736923b9ed11d4cd51c78609c36205f704fc4e87b11d2e0"
+    }
+  },
+  "languages": {
+    "en": {
+      "kind": "emotion2vec",
+      "family": "emotion2vec+ Base",
+      "checkpoint": "artifacts/experiments/full-ser-32k-v1/runs/en/above-10k/emotion2vec/42-ecfa915af7a9/best.pt",
+      "checkpoint_sha256": "37e1f5675c2f0a395151da7b94aa92acf4b619cfe56cc1f4f08e77e20734933d",
+      "identity": {
+        "experiment": "full-ser-32k-v1",
+        "language": "en",
+        "kind": "emotion2vec",
+        "condition": "above-10k",
+        "seed": 42,
+        "records_id": "381049ce12e50323c3673292c02e39cd07e725af6403f7c0421f2473e5dbac60",
+        "configuration_sha256": "ae02b731a70009d58b34aa640b4541f2791416f6f883905bef37f4f821ad785c",
+        "features_sha256": "3998fd827febd91a5351b44061b9e6d91aa9174cdafe783fae1a9ea1d7565f98",
+        "feature_identity": {
+          "source": {
+            "repo": "emotion2vec/emotion2vec_plus_base",
+            "revision": "b318240bfe67db81a8c572ecb37ce9c3759b81c9",
+            "weights_sha256": "60710b5aae1dbe69bdac8920028fb05882d4314fd09031922b4b61ee9e7aadbd"
+          },
+          "kind": "emotion2vec",
+          "source_implementation": {
+            "scripts/expanded_ser_models.py": "f94f385aebcc78a7368c9bcc39f4040cfbff3968b5ed90f9f63ec258c9ba5c44",
+            "src/abi/features.py": "874838109b025361c72e4457f1204ffe5919e9b811b92d376babf7030f9f6c88"
+          },
+          "pooling": "publisher_utterance",
+          "frame_center": null,
+          "dtype": "float32",
+          "encoder_training": false,
+          "new_extraction_device": "cpu"
+        },
+        "scripts": {
+          "scripts/train_language_10k_full.py": "2df95aca0332b9c54e67f0b3d585e590f4a5ae8be71c66d9dee782ca7bf44010",
+          "configs/full_collection_ser.json": "ae02b731a70009d58b34aa640b4541f2791416f6f883905bef37f4f821ad785c",
+          "scripts/full_ser_common.py": "562dedc4defd2f0a39995df9abc8f3f9f1ee3609e5436a8c8dd3557cef8ed5d9",
+          "scripts/full_ser_features.py": "b83f0afacbe6b4daa08f717d634aef14c89f5fb48f80eafb6143383016fe5771",
+          "scripts/full_ser_hf_runtime.py": "2dec76a8832766bd2b29dd9867038e9b016be7623d704c73acb13af6e8952371",
+          "scripts/full_ser_temporal.py": "dbaf0dccdd6c0109c5efd04a570929020a206af9b6b8e2c0407f76c527788efd",
+          "scripts/full_ser_temporal_model.py": "a8727854fc949be3111362acb860b2ada7210aa53b66ba498ddf59588a26b57b",
+          "artifacts/experiments/full-ser-32k-v1/resources/temporal_execution.json": "445b26d075e694032d2773991044b38a81018e38cec9b58a0c7eb4a591eea0ef",
+          "scripts/train_language_10k.py": "d257a4c06bc3077e025977427f5dfd39a0682e10aabf5b70dcb7a560f3fb84f6",
+          "scripts/expanded_ser_models.py": "f94f385aebcc78a7368c9bcc39f4040cfbff3968b5ed90f9f63ec258c9ba5c44",
+          "src/abi/features.py": "874838109b025361c72e4457f1204ffe5919e9b811b92d376babf7030f9f6c88",
+          "src/abi/training.py": "74ef3c89bafd0cd703bbe5da02e1cc5593c41449085ee620d5b4f9c371760660",
+          "configs/research.json": "66415e1b1620c6c7dd22d4845918ca46800e895f4042c449b12a57947f967809"
+        },
+        "training": {
+          "hidden_size": 128,
+          "dropout": 0.3,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "batch_size": 32,
+          "max_epochs": 50,
+          "patience": 8,
+          "class_weighting": "n_train/(n_classes*train_class_count)"
+        }
+      },
+      "validation_clips": 702,
+      "validation_summary": {
+        "accuracy_mean": 0.9586894586894587,
+        "accuracy_sd": 0.001424501424501401,
+        "macro_f1_mean": 0.9584528411192438,
+        "macro_f1_sd": 0.0015496545028785668,
+        "uar_mean": 0.958409645909646,
+        "uar_sd": 0.0009531437726493426
+      },
+      "quality_note": "Acted-speech validation; possible related-corpus exposure during encoder pretraining; independent conversation accuracy remains unverified."
+    },
+    "hi": {
+      "checkpoint": "artifacts/experiments/generalisation-improvement-v3/runs/hi/xls-r_learned-layers_class-balanced_english-layer-weights_lr0.0003_s42_56fe668153/best.pt",
+      "checkpoint_sha256": "d90ccd1bd8968de14a0c88779c5bf5da16d52b730723ddb8011beea38678e851",
+      "identity": {
+        "study_id": "generalisation-improvement-v3",
+        "language": "hi",
+        "kind": "xls-r",
+        "condition": "class-balanced",
+        "pooling": "learned-layers",
+        "seed": 42,
+        "learning_rate": 0.0003,
+        "initialisation": "english-layer-weights",
+        "source_checkpoint_sha256": "1b8eb3a6154df85de43bb62f70a5d057c0f7ad6c3db7063790b39384668b35c3",
+        "source_run": "artifacts/experiments/generalisation-improvement-v3/runs/en/xls-r_learned-layers_speaker-source-balanced_target-only_lr0.001_s42_914b684dde",
+        "records_id": "80b25d1b7fce38c5845fa0a559edaade7d45be8345047188b9ceab0cc03558ad",
+        "feature_identity": {
+          "layer_index_sha256": "f8a02637fda95354eba05c86a9e13e5a8558ba50fe9907b12ddb97fd98320154"
+        },
+        "configuration_sha256": "8693ca448ee84ac464eeeb00e654f1473b5ba18f17237aae15f5f1ca7116ab64",
+        "implementation": {
+          "scripts/generalisation_study.py": "6b3e60ebc7d9511f4584b85e0863c4ac20ef8d80fcc27f9df6e52e93fceab858",
+          "scripts/run_generalisation_study.py": "195892ad59dd66df597713a97b8703f9b8a93bca5dda79fe5a5b8b60e447f480",
+          "scripts/generalisation_layers.py": "7fb3bc347c02bdcf213973c1c37aaa2647225196560dbac3b94fe5c485d20ecb",
+          "configs/generalisation_improvement.json": "8693ca448ee84ac464eeeb00e654f1473b5ba18f17237aae15f5f1ca7116ab64",
+          "scripts/expanded_ser_models.py": "f94f385aebcc78a7368c9bcc39f4040cfbff3968b5ed90f9f63ec258c9ba5c44",
+          "scripts/local_resource_guard.py": "b8508b1f858d192c5f09ede0e2ab328c8d94df019f2e6a4c50527db36185d65e",
+          "src/abi/training.py": "74ef3c89bafd0cd703bbe5da02e1cc5593c41449085ee620d5b4f9c371760660",
+          "src/abi/common.py": "215cd86cd0f65802ad9959445ed9a5efdf06ac26c2b2125275575e65c08433e6",
+          "src/abi/audio.py": "59287771d882934784aa715cd3aa005024b8cd932801988954385c4ad0c5739a",
+          "src/abi/figures.py": "36eb62a4c51ef91a1903acc03627cdf13220c822d6306b37a76a0fb2c9754244",
+          "configs/research.json": "66415e1b1620c6c7dd22d4845918ca46800e895f4042c449b12a57947f967809",
+          "configs/local_training_resources.json": "b812e82f6d98ca3abbf0250bd30db78b842d8a5587222ea4b350f5cb6dbb4af5"
+        }
+      },
+      "validation_summary": {
+        "accuracy_mean": 0.7716666666666666,
+        "accuracy_sd": 0.00763762615825974,
+        "macro_f1_mean": 0.7695649933297881,
+        "macro_f1_sd": 0.006498239222935173,
+        "uar_mean": 0.7716666666666666,
+        "uar_sd": 0.00763762615825974
+      },
+      "validation_clips": 400,
+      "quality_note": "Only two validation source speaker IDs",
+      "kind": "xls-r",
+      "family": "XLS-R 300M"
+    },
+    "gu": {
+      "checkpoint": "artifacts/experiments/generalisation-improvement-v3/runs/gu/xls-r_learned-layers_uniform-replacement_english-layer-weights_lr0.001_s42_dd7ae799a7/best.pt",
+      "checkpoint_sha256": "3c87abecf482904f523ea2853cd414f59439b1ac077039a45113709f16c3113f",
+      "identity": {
+        "study_id": "generalisation-improvement-v3",
+        "language": "gu",
+        "kind": "xls-r",
+        "condition": "uniform-replacement",
+        "pooling": "learned-layers",
+        "seed": 42,
+        "learning_rate": 0.001,
+        "initialisation": "english-layer-weights",
+        "source_checkpoint_sha256": "1b8eb3a6154df85de43bb62f70a5d057c0f7ad6c3db7063790b39384668b35c3",
+        "source_run": "artifacts/experiments/generalisation-improvement-v3/runs/en/xls-r_learned-layers_speaker-source-balanced_target-only_lr0.001_s42_914b684dde",
+        "records_id": "ce2f8175521d216b3f5a090992a093c68edb7b2d721265179bc818111cbd14e2",
+        "feature_identity": {
+          "layer_index_sha256": "06ab79e4ccfe7f7085e4e51aa508dac369cc3acba4cf21e16252fabaa957a082"
+        },
+        "configuration_sha256": "8693ca448ee84ac464eeeb00e654f1473b5ba18f17237aae15f5f1ca7116ab64",
+        "implementation": {
+          "scripts/generalisation_study.py": "6b3e60ebc7d9511f4584b85e0863c4ac20ef8d80fcc27f9df6e52e93fceab858",
+          "scripts/run_generalisation_study.py": "195892ad59dd66df597713a97b8703f9b8a93bca5dda79fe5a5b8b60e447f480",
+          "scripts/generalisation_layers.py": "7fb3bc347c02bdcf213973c1c37aaa2647225196560dbac3b94fe5c485d20ecb",
+          "configs/generalisation_improvement.json": "8693ca448ee84ac464eeeb00e654f1473b5ba18f17237aae15f5f1ca7116ab64",
+          "scripts/expanded_ser_models.py": "f94f385aebcc78a7368c9bcc39f4040cfbff3968b5ed90f9f63ec258c9ba5c44",
+          "scripts/local_resource_guard.py": "b8508b1f858d192c5f09ede0e2ab328c8d94df019f2e6a4c50527db36185d65e",
+          "src/abi/training.py": "74ef3c89bafd0cd703bbe5da02e1cc5593c41449085ee620d5b4f9c371760660",
+          "src/abi/common.py": "215cd86cd0f65802ad9959445ed9a5efdf06ac26c2b2125275575e65c08433e6",
+          "src/abi/audio.py": "59287771d882934784aa715cd3aa005024b8cd932801988954385c4ad0c5739a",
+          "src/abi/figures.py": "36eb62a4c51ef91a1903acc03627cdf13220c822d6306b37a76a0fb2c9754244",
+          "configs/research.json": "66415e1b1620c6c7dd22d4845918ca46800e895f4042c449b12a57947f967809",
+          "configs/local_training_resources.json": "b812e82f6d98ca3abbf0250bd30db78b842d8a5587222ea4b350f5cb6dbb4af5"
+        }
+      },
+      "validation_summary": {
+        "accuracy_mean": 0.8552631578947368,
+        "accuracy_sd": 0.045580284409707246,
+        "macro_f1_mean": 0.6676014456159839,
+        "macro_f1_sd": 0.02347998043687139,
+        "uar_mean": 0.7421875,
+        "uar_sd": 0.12178482240718669
+      },
+      "validation_clips": 76,
+      "quality_note": "64 neutral and four examples per minority class; limited support",
+      "kind": "xls-r",
+      "family": "XLS-R 300M"
+    }
+  }
+}

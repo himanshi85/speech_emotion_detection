@@ -1,11 +1,16 @@
 {
   "release": "voxnadi-updated-models-20261202",
-  "scope": "Exact stable model and approved Hindi/Gujarati preview; no default promotion",
+  "scope": "Latest automatic English emotion2vec and improved Hindi/Gujarati XLS-R routes; original stable model preserved",
   "files": [
     {
       "bundle_path": "model_bundle/stable_wavlm.pt",
       "runtime_path": "artifacts/runs/wavlm_seed42_e8e1944393/best.pt",
       "sha256": "91bf4395f88e9f8e4c7f5398057ae11ddb6c09b91c90d28143cac1bc06f763b1"
+    },
+    {
+      "bundle_path": "model_bundle/english_emotion2vec.pt",
+      "runtime_path": "artifacts/experiments/full-ser-32k-v1/runs/en/above-10k/emotion2vec/42-ecfa915af7a9/best.pt",
+      "sha256": "37e1f5675c2f0a395151da7b94aa92acf4b619cfe56cc1f4f08e77e20734933d"
     },
     {
       "bundle_path": "model_bundle/hindi_xlsr.pt",

@@ -11,6 +11,7 @@ from .audio import load_audio, write_canonical
 from .common import asset_path, location, read_json, sha256, write_json
 from . import checkpoints, pilot
 from .training import runs
+from .language_models import PROFILE as LANGUAGE_PROFILE
 
 
 @asynccontextmanager
@@ -148,7 +149,7 @@ def list_sessions(): return sessions.all_sessions()
 
 @app.post('/api/sessions')
 def create_session(body:dict=Body(...)):
-    return sessions.create(body.get('language','en'),body.get('name','Conversation'),body.get('source','upload'),body.get('model_profile','stable'))
+    return sessions.create(body.get('language','en'),body.get('name','Conversation'),body.get('source','upload'),body.get('model_profile',LANGUAGE_PROFILE))
 
 
 @app.get('/api/sessions/{sid}')

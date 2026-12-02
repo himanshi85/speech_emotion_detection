@@ -201,7 +201,7 @@ def emotion_windows(audio, speech_segments, speaker_segments, *, policy="vad", s
 
 def analyse(path: Path, language="en", *, canonical_path: Path | None = None, run_asr=True, gaps=None, progress=None, model_profile="stable"):
     if model_profile != 'stable':
-        from .preview import validate_profile
+        from .language_models import validate_profile
         validate_profile(model_profile, language)
     start = time.perf_counter(); timings = {}; warnings = []; stage_status = {}
     audio, source = load_audio(path,max_seconds=1800)
@@ -245,8 +245,12 @@ def analyse(path: Path, language="en", *, canonical_path: Path | None = None, ru
     def estimate_emotions():
         nonlocal candidate, whole_clip
         if model_profile != 'stable':
-            from .preview import preview_engine
-            candidate = preview_engine(language)
+            if model_profile == 'language-updated-v1':
+                from .language_models import language_engine
+                candidate = language_engine(language)
+            else:
+                from .preview import preview_engine
+                candidate = preview_engine(language)
         windows = emotion_windows(audio, speech, speakers, gaps=gaps, engine=candidate)
         # A clip-trained estimate is distinct from the moving conversation
         # timeline. Only short, single-voice, non-overlapping recordings qualify.
@@ -276,7 +280,7 @@ def analyse(path: Path, language="en", *, canonical_path: Path | None = None, ru
     if metrics["speaker_count"] > 2:
         warnings.append({"module": "diarization", "code": "beyond_initial_speaker_scope", "message": "More than two voices detected; all regions retained, outside the initial two-speaker evaluation scope."})
     if model_profile != 'stable':
-        warnings.append({'module':'emotion','code':'candidate_preview','message':'Language-specific XLS-R preview. Clip validation results do not establish live conversation accuracy; model scores are uncalibrated.'})
+        warnings.append({'module':'emotion','code':'candidate_preview','message':'Language-specific emotion model. Clip validation results do not establish live conversation accuracy; model scores are uncalibrated.'})
     elif language != "en":
         warnings.append({"module": "emotion", "code": "cross_language_pilot", "message": "Emotion heads were trained on English. This language remains a cross-language pilot until labeled evaluation is available."})
     if speech and not any(w.get('eligible') for w in (emotions or [])):

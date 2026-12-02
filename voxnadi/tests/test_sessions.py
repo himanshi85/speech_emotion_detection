@@ -212,7 +212,8 @@ def test_live_packet_ack_duplicate_and_saved_duration(isolated,monkeypatch,analy
         assert sessions.get(sid)['capture_interrupted'] is False
 
 
-def test_live_short_eligible_utterance_is_scored_at_its_end(isolated,monkeypatch):
+@pytest.mark.parametrize('profile', ['stable', 'language-updated-v1'])
+def test_live_short_utterance_respects_selected_profile(isolated,monkeypatch,profile):
     from abi import live
     class FakeVAD:
         def __init__(self):self.n=0
@@ -226,9 +227,9 @@ def test_live_short_eligible_utterance_is_scored_at_its_end(isolated,monkeypatch
     monkeypatch.setattr(live,'LiveVAD',FakeVAD)
     monkeypatch.setattr(live,'ser_engine',lambda:FakeEngine())
     monkeypatch.setattr(sessions,'queue',lambda sid,**kwargs:sessions.update(sid,status='queued'))
-    scored=[]
+    scored=[];pending=[]
     with TestClient(app) as client:
-        sid=client.post('/api/sessions',json={'source':'microphone'}).json()['id']
+        sid=client.post('/api/sessions',json={'source':'microphone','model_profile':profile}).json()['id']
         with client.websocket_connect(f'/api/sessions/{sid}/live') as ws:
             ws.send_json({'type':'start','sample_rate':16000});ws.receive_json()
             for seq in range(8):
@@ -236,10 +237,15 @@ def test_live_short_eligible_utterance_is_scored_at_its_end(isolated,monkeypatch
                 while True:
                     message=ws.receive_json()
                     if message['type']=='emotion' and message.get('score') is not None:scored.append(message)
+                    if message.get('label')=='pending_final_analysis':pending.append(message)
                     if message['type']=='ack' and message['seq']==seq:break
             ws.send_json({'type':'stop'})
             while True:
                 message=ws.receive_json()
                 if message['type']=='emotion' and message.get('score') is not None:scored.append(message)
                 if message['type']=='saved':break
-    assert any(s['label']=='sad' and s['end_sample']==52800 for s in scored)
+    if profile=='stable':
+        assert any(s['label']=='sad' and s['end_sample']==52800 for s in scored)
+    else:
+        assert not scored
+        assert pending

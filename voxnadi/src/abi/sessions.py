@@ -35,7 +35,7 @@ def create(language="en", name="Conversation", source="upload", model_profile="s
     if language not in {"en", "hi", "gu"} or source not in {"upload", "microphone", "verification"}:
         raise ValueError("Invalid session settings")
     if model_profile != 'stable':
-        from .preview import validate_profile
+        from .language_models import validate_profile
         validate_profile(model_profile, language)
     session_id = uuid.uuid4().hex
     data = {"id": session_id, "name": str(name)[:160], "language": language, "source": source,

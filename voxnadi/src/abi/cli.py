@@ -14,7 +14,7 @@ def main():
     features=sub.add_parser('features');features.add_argument('kind',choices=['mfcc','wavlm','all']);features.add_argument('--heldout',action='store_true')
     train=sub.add_parser('train');train.add_argument('kind',choices=['mfcc','wavlm']);train.add_argument('--seed',type=int,default=42);train.add_argument('--resume',action='store_true')
     models=sub.add_parser('models');models.add_argument('--only',choices=['wavlm','asr','native','diarization','all'],default='all')
-    analyse=sub.add_parser('analyse');analyse.add_argument('path',type=Path);analyse.add_argument('--language',choices=['en','hi','gu'],default='en');analyse.add_argument('--output',type=Path,default=location('artifacts/analysis.json'));analyse.add_argument('--no-transcription',action='store_true')
+    analyse=sub.add_parser('analyse');analyse.add_argument('path',type=Path);analyse.add_argument('--language',choices=['en','hi','gu'],default='en');analyse.add_argument('--output',type=Path,default=location('artifacts/analysis.json'));analyse.add_argument('--no-transcription',action='store_true');analyse.add_argument('--model-profile',choices=['language-updated-v1','stable','language-preview-v1'],default='language-updated-v1')
     serve=sub.add_parser('serve');serve.add_argument('--port',type=int,default=8000)
     pilot=sub.add_parser('pilot-evaluate');pilot.add_argument('slot_id')
     args=parser.parse_args()
@@ -55,7 +55,7 @@ def main():
             value=sealed_evaluation()
         elif args.command=='analyse':
             from .pipeline import analyse
-            value=analyse(args.path.resolve(),args.language,canonical_path=args.output.with_suffix('.wav'),run_asr=not args.no_transcription)
+            value=analyse(args.path.resolve(),args.language,canonical_path=args.output.with_suffix('.wav'),run_asr=not args.no_transcription,model_profile=args.model_profile)
             write_json(args.output,value)
         elif args.command=='pilot-evaluate':
             from .scoring import evaluate_pilot

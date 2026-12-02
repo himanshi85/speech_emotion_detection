@@ -8,6 +8,7 @@ licence to source corpora or upstream model assets.
 Large pretrained assets are downloaded from their pinned official sources;
 their publisher terms continue to apply:
 
+- emotion2vec+: https://huggingface.co/emotion2vec/emotion2vec_plus_base
 - WavLM: https://huggingface.co/microsoft/wavlm-base-plus
 - XLS-R: https://huggingface.co/facebook/wav2vec2-xls-r-300m
 - Faster Whisper: https://huggingface.co/Systran/faster-whisper-small
